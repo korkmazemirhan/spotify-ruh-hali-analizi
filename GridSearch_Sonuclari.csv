@@ -1,0 +1,7 @@
+Model,En İyi Parametreler,K-Fold Skoru,Test Skoru
+Random Forest,"{'max_depth': 5, 'n_estimators': 100}",0.999375,0.9925
+XGBoost,"{'learning_rate': 0.1, 'n_estimators': 50}",0.9981249999999999,0.9925
+LightGBM,"{'learning_rate': 0.1, 'n_estimators': 50}",0.9974999999999999,1.0
+Logistic Regression,{'C': 1},0.914375,0.9025
+KNN,{'n_neighbors': 7},0.9475,0.9475
+SVM,"{'C': 10, 'kernel': 'rbf'}",0.9712499999999998,0.9825

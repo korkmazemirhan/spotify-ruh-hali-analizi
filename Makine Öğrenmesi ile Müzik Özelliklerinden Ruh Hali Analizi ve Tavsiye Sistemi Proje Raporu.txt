@@ -1,0 +1,52 @@
+Makine Öğrenmesi ile Müzik Özelliklerinden Ruh Hali Analizi ve Tavsiye Sistemi Proje Raporu
+1. ÖZET
+Bu çalışma, Spotify platformu üzerinden elde edilen geniş ölçekli bir müzik veri seti kullanılarak, şarkıların teknik akustik özellikleri ile dinleyici ruh hali arasındaki ilişkiyi modellemeyi amaçlamaktadır. Proje kapsamında 6 farklı makine öğrenmesi sınıflandırma algoritması eğitilmiş, hiper-parametre optimizasyonu (Grid Search) ve çapraz doğrulama (K-Fold) teknikleriyle modellerin doğruluğu kanıtlanmıştır. Nihai aşamada, tespit edilen ruh haline uygun şarkı önerileri sunan bir tavsiye sistemi (Recommendation System) geliştirilmiştir.
+
+2. GİRİŞ VE PROBLEM TANIMI
+Dijital müzik platformlarının yaygınlaşmasıyla birlikte, kullanıcılara ruh hallerine uygun içerik sunmak büyük bir önem kazanmıştır. Bu projede, "Bir şarkının teknik verilerine (tempo, enerji, neşe vb.) bakarak dinleyicinin o anki duygu durumunu tahmin edebilir miyiz?" ve "Bu tahmine dayanarak kişiselleştirilmiş bir öneri listesi oluşturabilir miyiz?" sorularına yanıt aranmıştır.
+
+3. VERİ SETİ VE ÖN İŞLEME
+Çalışmada kullanılan veri seti, Spotify API üzerinden sağlanan ve yaklaşık 114.000 şarkıyı içeren açık kaynaklı bir veri kümesidir.
+
+Hedef Değişken (Mood_Class): Russell'ın Duygu Çemberi modeli baz alınarak; valence (pozitiflik) ve energy değerleri 0.5'in üzerinde olan şarkılar "Mutlu/Enerjik (Sınıf 1)", diğerleri "Sakin/Melankolik (Sınıf 0)" olarak etiketlenmiştir.
+
+Özellikler (Features): Valence, Energy, Danceability, Loudness, Acousticness ve Tempo değerleri modelin girdi verileri olarak seçilmiştir.
+
+Ölçeklendirme: Modellerin (özellikle KNN ve SVM) daha iyi sonuç vermesi için veriler StandardScaler ile normalize edilmiştir.
+
+4. YÖNTEM VE MODELLEME
+Projede akademik başarıyı ölçmek adına 6 farklı algoritma kıyaslanmıştır:
+
+Random Forest: Karar ağaçları topluluğu ile yüksek genelleme başarısı.
+
+XGBoost: Gradyan artırma yöntemiyle en yüksek tahmin doğruluğu.
+
+LightGBM: Büyük verilerde hızlı eğitim performansı.
+
+Logistic Regression: Doğrusal sınıflandırma temeli.
+
+KNN (K-Nearest Neighbors): Komşuluk tabanlı sınıflandırma.
+
+SVM (Support Vector Machines): Karmaşık veri sınırlarını ayırmada yüksek başarı.
+
+4.1. Hiper-Parametre Optimizasyonu ve Doğrulama
+Modellerin en iyi sonuçlarını bulmak için Grid Search algoritması kullanılmıştır. Ayrıca verilerin sadece bir kısmına değil, tamamına hakim olabilmek adına 5-Katlı Çapraz Doğrulama (5-Fold Cross Validation) uygulanarak modellerin doğruluğu teyit edilmiştir.
+
+5. ANALİZ VE BULGULAR (GRAFİK YORUMLARI)
+ROC Eğrisi Analizi: Tüm modellerin ROC eğrileri sol üst köşeye yakın çıkmıştır. Özellikle XGBoost ve Random Forest modelleri en yüksek AUC (Eğri Altındaki Alan) değerini alarak mükemmel bir ayrıştırma yapmıştır.
+
+Hata Matrisi (Confusion Matrix): Isı haritaları incelendiğinde, modellerin gerçek "Mutlu" ve "Sakin" şarkıları yüksek başarıyla ayırt ettiği, yanlış tahmin oranının oldukça düşük kaldığı gözlemlenmiştir.
+
+SHAP Analizi: SHAP değerleri, modelin karar verirken en çok valence ve energy özelliklerine odaklandığını, bu özelliklerin ruh hali tahmininde en güçlü belirteçler olduğunu kanıtlamıştır.
+
+6. UYGULAMA: RUH HALİ TESPİTİ VE ÖNERİ SİSTEMİ
+Geliştirilen sistem, veri setinden alınan herhangi bir gerçek kaydı (X şarkısı) analiz etmektedir. Örneğin:
+
+Girdi: X şarkısı (High Energy, High Valence).
+
+Model Çıktısı: "Kullanıcı şu an Mutlu/Enerjik bir ruh halindedir."
+
+Öneri Motoru: Kosinüs Benzerliği (Cosine Similarity) kullanarak, bu şarkıya teknik açıdan en yakın 5 farklı şarkıyı listelemektedir.
+
+7. SONUÇ
+Bu proje, makine öğrenmesi algoritmalarının müzik verileri üzerinden insan psikolojisini yüksek doğrulukla tahmin edebileceğini göstermiştir. Yapılan testler ve akademik grafikler, geliştirilen modelin Spotify gibi büyük platformların öneri algoritmalarıyla benzer mantıkta çalıştığını kanıtlar niteliktedir.
